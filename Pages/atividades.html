@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acessibilidade é minha prioridade</title>
+    <link rel="stylesheet" href="/scripts/CSS/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+<body>
+    <header>
+        <h1>Teste seus conhecimentos!</h1>
+
+        <div class="controls">
+            <button onclick="aumentarFonte()" aria-label="Aumentar Fonte">A+</button>
+            <button onclick="diminuirFonte()" aria-label="Diminuir Fonte">A-</button>
+            <button onclick="toggleContraste()" aria-label="Alto Contraste">🌙</button>
+            <button onclick="lerPagina()" aria-label="Ler conteudo">🌀</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav aria-label="Menu Principal">
+            <a href="#">Início</a>
+            <a href="#">Conteúdo</a>
+            <a href="#">Atividades</a>
+            <a href="#">Perfil</a>
+        </nav>
+
+        <main>
+           <form action="" method="get">
+                <h3>Faça um teste rápido para ver o seu nível de conhecimento!</h3>
+  
+                <div class="mb-3">
+                  <label for="pergunta1" class="form-label">Como se escreve a sigla da linguagem de marcação padrão usada para estruturar e organizar o conteúdo de páginas web?</label>
+                  <select class="form-control form-control-sm" id="pergunta1">
+                    <option value="">Open this select menu</option>
+                    <option value="1">html</option>
+                    <option value="2">HMTL</option>
+                    <option value="3">HTML</option>
+                  </select>
+                  <div id="feedback1" class="form-text"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="pergunta2" class="form-label">Qual a única linguagem de programação entre esses 3?</label>
+                  <select class="form-control form-control-sm" id="pergunta2">
+                    <option value="">Open this select menu</option>
+                    <option value="1">JavaScript</option>
+                    <option value="2">HTML</option>
+                    <option value="3">CSS</option>
+                  </select>
+                  <div id="feedback2" class="form-text"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="pergunta3" class="form-label">A gente pode linkar no HTML com a tag link...</label>
+                  <select class="form-control form-control-sm" id="pergunta3">
+                    <option value="">Open this select menu</option>
+                    <option value="1">JS e CSS</option>
+                    <option value="2">CSS</option>
+                    <option value="3">HTML</option>
+                  </select>
+                  <div id="feedback3" class="form-text"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="pergunta4" class="form-label">O que deve carregar primeiro?</label>
+                  <select class="form-control form-control-sm" id="pergunta4">
+                    <option value="">Open this select menu</option>
+                    <option value="1">O script (parte funcional)</option>
+                    <option value="2">O HTML (base da página)</option>
+                    <option value="3">CSS (o estilo)</option>
+                  </select>
+                  <div id="feedback4" class="form-text"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="pergunta5" class="form-label">Qual a sigla para Folhas de Estilo em Cascata?</label>
+                  <select class="form-control form-control-sm" id="pergunta5">
+                    <option value="">Open this select menu</option>
+                    <option value="1">CSS</option>
+                    <option value="2">CSSD</option>
+                    <option value="3">SSC</option>
+                  </select>
+                  <div id="feedback5" class="form-text"></div>
+                </div>
+
+                <button type="button" class="btn btn-primary mt-3" onclick="verificarRespostas()">Verificar Respostas</button>
+                <div id="resultadoTotal" class="mt-3 fw-bold"></div>
+           </form>
+        </main>
+    </div> <!-- Fim do container -->
+
+    <!-- Script de validação integrado para garantir funcionamento imediato -->
+    <script>
+        function verificarRespostas() {
+            const gabarito = {
+                pergunta1: "3", // HTML
+                pergunta2: "1", // JavaScript
+                pergunta3: "2", // CSS
+                pergunta4: "2", // O HTML
+                pergunta5: "1"  // CSS
+            };
+
+            let acertos = 0;
+            let totalPerguntas = 5;
+
+            for (let i = 1; i <= totalPerguntas; i++) {
+                const select = document.getElementById(`pergunta${i}`);
+                const feedback = document.getElementById(`feedback${i}`);
+                
+                if (!select || !feedback) continue;
+
+                const respostaUsuario = select.value;
+
+                select.classList.remove("is-valid", "is-invalid");
+
+                if (respostaUsuario === "") {
+                    feedback.textContent = "Por favor, selecione uma resposta.";
+                    feedback.style.color = "orange";
+                    select.classList.add("is-invalid");
+                } else if (respostaUsuario === gabarito[`pergunta${i}`]) {
+                    feedback.textContent = "✔ Resposta certa!";
+                    feedback.style.color = "green";
+                    select.classList.add("is-valid");
+                    acertos++;
+                } else {
+                    feedback.textContent = "✖ Resposta errada.";
+                    feedback.style.color = "red";
+                    select.classList.add("is-invalid");
+                }
+            }
+
+            const resultadoTotal = document.getElementById("resultadoTotal");
+            if (resultadoTotal) {
+                resultadoTotal.textContent = `Você acertou ${acertos} de ${totalPerguntas} perguntas.`;
+            }
+        }
+    </script>
+</body>
+</html>

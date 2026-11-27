@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Acessibilidade é minha prioridade</title>
+    <link rel="stylesheet" href="/scripts/CSS/style.css">
+</head>
+<body>
+    <header>
+        <h1> Site acessível</h1>
+
+        <div class = "controls">
+            <button onclick="aumentarFonte()" aria-label="Aumentar Fonte">A+</button>
+            <button onclick="diminuirFonte()" aria-label="Diminuir Fonte">A-</button>
+            <button onclick="toggleContraste()" aria-label="Alto Contraste">🌙</button>
+            <button onclick ="lerPagina()" aria-label = "Ler conteudo">🌀</button>
+        </div>
+    </header>
+    <div class = "container">
+        <nav aria-label = "Menu Principal">
+            <a href="#">Início</a>
+            <a href="#">Conteúdo</a>
+            <a href="#">Atividades</a>
+            <a href="#">Perfil</a>
+
+        </nav>
+        <main>
+            <section class = "card">
+                <h2>Olá este é o meu perfil</h2>
+                <p> Este é o meu site acessível</p><br>
+            </section>
+                 <section class = "card">
+                <h2>Aula de HTML E CSS </h2>
+                <p> Relembrando os conceitos</p><br>
+            </section>
+        </main>
+    </div>
+    <script src="scripts/JS/script.js"></script>
+</body>
+</html>
