@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livros e Inspirações | Universo Literário</title>
+    <link rel="stylesheet" href="../scripts/CSS/style.css">
+    <link rel="stylesheet" href="../scripts/CSS/conteudo.css">
+</head>
+<body>
+    <header>
+        <h1>Livros e Inspirações</h1>
+
+        <div class="controls" role="region" aria-label="Controles de Acessibilidade">
+            <button onclick="aumentarFonte()" aria-label="Aumentar Fonte" title="Aumentar Fonte">A+</button>
+            <button onclick="diminuirFonte()" aria-label="Diminuir Fonte" title="Diminuir Fonte">A-</button>
+            <button onclick="toggleContraste()" aria-label="Alto Contraste" title="Alternar Alto Contraste">🌙</button>
+            <button onclick="lerPagina()" aria-label="Ler Conteúdo" title="Ouvir Página">🔊</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav aria-label="Menu Principal">
+            <a href="../index.html">Início</a>
+            <a href="livros.html" aria-current="page" class="active">Livros e inspirações</a>
+            <a href="pesquisa.html">Quiz literário</a>
+            <a href="perfil.html">Perfil</a>
+        </nav>
+
+        <main id="conteudo-principal">
+            <!-- Seção de Livros com Cards Organizados -->
+            <section class="secao-livros">
+                <h2>Meus Livros</h2>
+                
+                <div class="livros-grid">
+                    <!-- Livro 1 -->
+                    <div class="card-livro">
+                        <div class="espaco-capa">
+                            <!-- IMAGEM DA CAPA (DEIXE ASSIM QUE EU COLOCO) -->
+                        </div>
+                        <div class="info-livro">
+                            <h3>Nome do livro (deixe assim que eu coloco)</h3>
+                            <p>Sinopse ou breve descrição da obra.</p>
+                        </div>
+                    </div>
+
+                    <!-- Livro 2 -->
+                    <div class="card-livro">
+                        <div class="espaco-capa">
+                            <!-- IMAGEM DA CAPA (DEIXE ASSIM QUE EU COLOCO) -->
+                        </div>
+                        <div class="info-livro">
+                            <h3>Nome do livro (deixe assim que eu coloco)</h3>
+                            <p>Sinopse ou breve descrição da obra.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção de Inspirações Organizada -->
+            <section class="secao- inspiracoes">
+                <h2>Minhas Inspirações</h2>
+                <p class="subtitulo-secao">Referências visuais que moldam o universo criativo.</p>
+
+                <div class="inspirações-grid">
+                    <div class="card-inspiraçao">
+                        <!-- IMAGEM (DEIXE ASSIM QUE EU COLOCO) -->
+                    </div>
+                    <div class="card-inspiraçao">
+                        <!-- IMAGEM (DEIXE ASSIM QUE EU COLOCO) -->
+                    </div>
+                    <div class="card-inspiraçao">
+                        <!-- IMAGEM (DEIXE ASSIM QUE EU COLOCO) -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="../scripts/JS/script.js"></script>
+</body>
+</html>

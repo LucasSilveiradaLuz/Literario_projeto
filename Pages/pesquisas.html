@@ -29,26 +29,26 @@
 
         <main>
            <form action="" method="get">
-                <h3>Faça um teste rápido para ver o seu nível de conhecimento!</h3>
+                <h3>Ajude a criar as próximas histórias!</h3>
   
                 <div class="mb-3">
-                  <label for="pergunta1" class="form-label">Como se escreve a sigla da linguagem de marcação padrão usada para estruturar e organizar o conteúdo de páginas web?</label>
+                  <label for="pergunta1" class="form-label">Qual cenário mais desperta a sua imaginação?</label>
                   <select class="form-control form-control-sm" id="pergunta1">
-                    <option value="">Open this select menu</option>
-                    <option value="1">html</option>
-                    <option value="2">HMTL</option>
-                    <option value="3">HTML</option>
+                    <option value="">Selecione uma opção</option>
+                    <option value="1">Lugares isolados e misteriosos (casarões, ilhas, vilarejos)</option>
+                    <option value="2">Épocas históricas passadas</option>
+                    <option value="3">Mundos fantásticos, mágicos ou futuristas</option>
                   </select>
                   <div id="feedback1" class="form-text"></div>
                 </div>
 
                 <div class="mb-3">
-                  <label for="pergunta2" class="form-label">Qual a única linguagem de programação entre esses 3?</label>
+                  <label for="pergunta2" class="form-label">Em uma narrativa o que é mais importante?</label>
                   <select class="form-control form-control-sm" id="pergunta2">
-                    <option value="">Open this select menu</option>
-                    <option value="1">JavaScript</option>
-                    <option value="2">HTML</option>
-                    <option value="3">CSS</option>
+                    <option value="">Selecione uma opção</option>
+                    <option value="1">Temas trabalhados</option>
+                    <option value="2">Personagens principais</option>
+                    <option value="3">Antagonista</option>
                   </select>
                   <div id="feedback2" class="form-text"></div>
                 </div>
@@ -93,51 +93,7 @@
     </div> <!-- Fim do container -->
 
     <!-- Script de validação integrado para garantir funcionamento imediato -->
-    <script>
-        function verificarRespostas() {
-            const gabarito = {
-                pergunta1: "3", // HTML
-                pergunta2: "1", // JavaScript
-                pergunta3: "2", // CSS
-                pergunta4: "2", // O HTML
-                pergunta5: "1"  // CSS
-            };
-
-            let acertos = 0;
-            let totalPerguntas = 5;
-
-            for (let i = 1; i <= totalPerguntas; i++) {
-                const select = document.getElementById(`pergunta${i}`);
-                const feedback = document.getElementById(`feedback${i}`);
-                
-                if (!select || !feedback) continue;
-
-                const respostaUsuario = select.value;
-
-                select.classList.remove("is-valid", "is-invalid");
-
-                if (respostaUsuario === "") {
-                    feedback.textContent = "Por favor, selecione uma resposta.";
-                    feedback.style.color = "orange";
-                    select.classList.add("is-invalid");
-                } else if (respostaUsuario === gabarito[`pergunta${i}`]) {
-                    feedback.textContent = "✔ Resposta certa!";
-                    feedback.style.color = "green";
-                    select.classList.add("is-valid");
-                    acertos++;
-                } else {
-                    feedback.textContent = "✖ Resposta errada.";
-                    feedback.style.color = "red";
-                    select.classList.add("is-invalid");
-                }
-            }
-
-            const resultadoTotal = document.getElementById("resultadoTotal");
-            if (resultadoTotal) {
-                resultadoTotal.textContent = `Você acertou ${acertos} de ${totalPerguntas} perguntas.`;
-            }
-        }
-    </script>
+ 
     <script src="/scripts/JS/script.js"></script>
 </body>
 </html>

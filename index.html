@@ -1,41 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Acessibilidade é minha prioridade</title>
+    <title>Universo Literário | Início</title>
     <link rel="stylesheet" href="scripts/CSS/style.css">
 </head>
 <body>
     <header>
-        <h1> Site acessível</h1>
+        <div class="brand">
+            <span class="badge-literario">Espaço Autoral</span>
+            <h1>Universo Literário</h1>
+        </div>
 
-        <div class = "controls">
-            <button onclick="aumentarFonte()" aria-label="Aumentar Fonte">A+</button>
-            <button onclick="diminuirFonte()" aria-label="Diminuir Fonte">A-</button>
-            <button onclick="toggleContraste()" aria-label="Alto Contraste">🌙</button>
-            <button onclick ="lerPagina()" aria-label = "Ler conteudo">🌀</button>
+        <div class="controls" role="region" aria-label="Controles de Acessibilidade">
+            <button onclick="aumentarFonte()" aria-label="Aumentar Fonte" title="Aumentar Fonte">A+</button>
+            <button onclick="diminuirFonte()" aria-label="Diminuir Fonte" title="Diminuir Fonte">A-</button>
+            <button onclick="toggleContraste()" aria-label="Alto Contraste" title="Alternar Alto Contraste">🌙</button>
+            <button onclick="lerPagina()" aria-label="Ler Conteúdo" title="Ouvir Página">🔊</button>
         </div>
     </header>
-    <div class = "container">
-        <nav aria-label = "Menu Principal">
-            <a href="#">Início</a>
-            <a href="/Pages/conteudo.html">Conteúdo</a>
-            <a href="/Pages/atividades.html">Atividades</a>
-            <a href="/Pages/perfil.html">Perfil</a>
 
+    <div class="container">
+        <!-- Menu lateral de navegação entre as 4 telas -->
+        <nav aria-label="Menu Principal">
+            <a href="index.html" aria-current="page" class="active">Início</a>
+            <a href="Pages/livros.html">Livros e Inspirações</a>
+            <a href="Pages/perfil.html">Perfil do Autor</a>
+            <a href="Pages/pesquisa.html">Quiz Literário</a>
         </nav>
-        <main>
-            <section class = "card">
-                <h2>Bem-vindo</h2>
-                <p> Este é o meu site acessível</p><br>
-            </section>
-                 <section class = "card">
-                <h2>Aula de HTML E CSS </h2>
-                <p> Relembrando os conceitos</p><br>
+
+        <main id="conteudo-principal">
+            <section class="card-principal">
+                <h2>Bem-vindo ao portal literário</h2>
+                <p>Este é o espaço central dedicado a apresentar projetos autorais, referências criativas e o processo por trás da escrita.</p>
+                <p>Utilize o menu ao lado para navegar entre as seções, explorar as obras, conhecer o perfil do autor ou participar da pesquisa interativa.</p>
             </section>
         </main>
     </div>
-    <script src="scripts/JS/script.js"></script>
 </body>
 </html>
