@@ -561,3 +561,111 @@ body {
     box-shadow: 0 0 15px var(--gold-glow) !important;
     transform: translateY(-2px);
 }
+/* =========================================
+   ESTILOS DA PÁGINA DE PERFIL DO AUTOR
+   ========================================= */
+.perfil-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 850px;
+}
+
+.perfil-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.foto-autor-box {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 2px dashed var(--gold);
+    background-color: #0b0b0d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+}
+
+.foto-autor-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.perfil-identidade h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--gold-light);
+    font-size: 1.8rem;
+    margin-bottom: 0.4rem;
+}
+
+.perfil-subtitulo {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+/* Corrige o link do Instagram para assumir as cores do tema e evitar o azul padrão */
+.instagram-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid var(--border-gold);
+    color: var(--gold) !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.instagram-link:hover,
+.instagram-link:focus-visible {
+    background: var(--gold);
+    color: #0b0b0d !important;
+    box-shadow: 0 0 12px var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+.divisor-dourado {
+    border: 0;
+    height: 1px;
+    background: var(--border-gold);
+    margin: 2.5rem 0;
+}
+
+.perfil-bio h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.perfil-bio p {
+    color: var(--text);
+    line-height: 1.8;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 700px) {
+    .perfil-cabecalho {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .perfil-card {
+        padding: 1.5rem;
+    }
+}

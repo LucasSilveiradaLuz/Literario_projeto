@@ -1,43 +1,70 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Perfil do autor</title>
-    <link rel="stylesheet" href="/scripts/CSS/style.css">
+    <title>Perfil do Autor | Universo Literário</title>
+    <link rel="stylesheet" href="../scripts/CSS/style.css">
 </head>
 <body>
     <header>
-        <h1> Perfil do Autor</h1>
+        <div class="brand">
+            <span class="badge-literario">Espaço Autoral</span>
+            <h1>Perfil do Autor</h1>
+        </div>
 
-        <div class = "controls">
-            <button onclick="aumentarFonte()" aria-label="Aumentar Fonte">A+</button>
-            <button onclick="diminuirFonte()" aria-label="Diminuir Fonte">A-</button>
-            <button onclick="toggleContraste()" aria-label="Alto Contraste">🌙</button>
-            <button onclick ="lerPagina()" aria-label = "Ler conteudo">🌀</button>
+        <div class="controls" role="region" aria-label="Controles de Acessibilidade">
+            <button onclick="aumentarFonte()" aria-label="Aumentar Fonte" title="Aumentar Fonte">A+</button>
+            <button onclick="diminuirFonte()" aria-label="Diminuir Fonte" title="Diminuir Fonte">A-</button>
+            <button onclick="toggleContraste()" aria-label="Alto Contraste" title="Alternar Alto Contraste">🌙</button>
+            <button onclick="lerPagina()" aria-label="Ler Conteúdo" title="Ouvir Página">🔊</button>
         </div>
     </header>
-    <div class = "container">
-        <nav aria-label = "Menu Principal">
-            <a href="/index.html">Início</a>
-            <a href="/Pages/livros.html">Livros e Inspirações</a>
-            <a href="/Pages/pesquisas.html">Quiz Literário</a>
-            <a href="#">Perfil do Autor</a>
 
+    <div class="container">
+        <nav aria-label="Menu Principal">
+            <a href="../index.html">Início</a>
+            <a href="livros.html">Livros e Inspirações</a>
+            <a href="pesquisas.html">Quiz literário</a>
+            <a href="perfil.html" aria-current="page" class="active">Perfil do Autor</a>
         </nav>
-        <main>
-            <section class = "card">
-                <h1> Bem vindo! </h1>
-                  <h2>Escritor </h2>
-                <p> </p><br>
-                <img src="" alt="">
-                <p> </p><br>
+
+        <main id="conteudo-principal">
+            <section class="perfil-card">
+                <!-- Cabeçalho do Perfil (Foto e Identidade) -->
+                <div class="perfil-cabecalho">
+                    <div class="foto-autor-box">
+                        <span>
+                            <img src="/scripts/IMG/Perfil.png" alt=""> <br></span>
+                    </div>
+
+                    <div class="perfil-identidade">
+                        <h2>Lucas Silveira da Luz</h2>
+                        <p class="perfil-subtitulo">Escritor independente</p>
+
+                        <!-- Link do Instagram corrigido (sem cor azul de link padrão) -->
+                        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="instagram-link" aria-label="Perfil no Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            <span>@lucas_escritorindependente</span>
+                        </a>
+                    </div>
+                </div>
+
+                <hr class="divisor-dourado">
+
+                <!-- Seção de Biografia e Descrição Completa -->
+                <div class="perfil-bio">
+                    <h3>Sobre mim</h3>
+                    <p>Olá! Sou um escritor independente apaixonado por escrita e narrativas, meus gêneros literários são: Fantasia, magia, aventura, ação, conheça o meu trabalho!</p>      </div>
             </section>
-                 <section class = "card">
-            <strong><p>Olá! Sou um escritor independente apaixonado por escrita e narrativas, meus gêneros literários são: Fantasia, magia, aventura, ação, conheça o meu trabalho! </p><br>
-          </strong>  </section>
         </main>
     </div>
-    <script src="/scripts/JS/script.js"></script>
+
+    <script src="../scripts/JS/script.js"></script>
 </body>
 </html>
