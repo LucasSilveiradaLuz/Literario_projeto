@@ -500,3 +500,64 @@ main {
         padding: 1.5rem 1rem;
     }
 }
+/* =========================================
+   CORREÇÃO DE CONFLITOS COM O BOOTSTRAP
+   ========================================= */
+
+/* 1. Impede que o container do Bootstrap quebre o flexbox do menu lateral */
+.container {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 2. Mantém o fundo escuro e cor de texto consistentes mesmo com o Bootstrap */
+body {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+/* 3. Estiliza os selects e inputs do Bootstrap combinando com o Preto e Dourado */
+.form-control, .form-select {
+    background-color: var(--bg-card) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border-gold) !important;
+    border-radius: 8px !important;
+    padding: 10px 12px !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-card) !important;
+    color: var(--text) !important;
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 10px var(--gold-glow) !important;
+}
+
+/* 4. Cores personalizadas para os rótulos e textos de ajuda do formulário */
+.form-label {
+    color: var(--gold-light) !important;
+    font-weight: 500;
+}
+
+.form-text {
+    color: var(--text-muted) !important;
+}
+
+/* 5. Estilização do botão de envio do formulário */
+.btn-primary {
+    background: linear-gradient(135deg, var(--gold), #b89728) !important;
+    border: none !important;
+    color: #0b0b0d !important;
+    font-weight: bold !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-primary:hover {
+    background: var(--gold-light) !important;
+    box-shadow: 0 0 15px var(--gold-glow) !important;
+    transform: translateY(-2px);
+}
