@@ -1,0 +1,365 @@
+/* =========================================
+   VARIÁVEIS E CONFIGURAÇÕES GERAIS
+   ========================================= */
+:root {
+    --bg: #0b0b0d;           /* Preto profundo elegante */
+    --bg-card: #141418;      /* Cinza-carvão para superfícies */
+    --bg-nav: #0f0f12;       /* Fundo do menu lateral */
+    --text: #f3f1ed;         /* Off-white confortável para leitura */
+    --text-muted: #a8a29e;   /* Cinza dourado suave */
+    --gold: #d4af37;         /* Dourado clássico */
+    --gold-light: #f3e5ab;   /* Dourado champanhe para brilho */
+    --gold-glow: rgba(212, 175, 55, 0.25);
+    --border-gold: rgba(212, 175, 55, 0.3);
+    --font-size: 16px;
+}
+
+/* Modo de Alto Contraste (Acessibilidade) */
+.high-contrast {
+    --bg: #000000;
+    --bg-card: #000000;
+    --bg-nav: #000000;
+    --text: #ffffff;
+    --text-muted: #ffff00;
+    --gold: #ffff00;
+    --gold-light: #ffffff;
+    --border-gold: #ffff00;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--font-size);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   CABEÇALHO E CONTROLES DE ACESSIBILIDADE
+   ========================================= */
+header {
+    background: linear-gradient(90deg, #050505 0%, #161410 100%);
+    border-bottom: 1px solid var(--border-gold);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+header h1,
+.brand h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    color: var(--gold-light);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.badge-literario {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    display: block;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+}
+
+.controls button {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--border-gold);
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: all 0.25s ease;
+}
+
+.controls button:hover,
+.controls button:focus-visible {
+    background: var(--gold);
+    color: #0b0b0d;
+    box-shadow: 0 0 12px var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   LAYOUT PRINCIPAL E MENU LATERAL
+   ========================================= */
+.container {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: calc(100vh - 75px);
+}
+
+nav {
+    width: 240px;
+    background: var(--bg-nav);
+    border-right: 1px solid var(--border-gold);
+    padding: 2rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+nav a {
+    display: block;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--text-muted);
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.08);
+    transform: translateX(4px);
+}
+
+nav a.active,
+nav a[aria-current="page"] {
+    color: var(--gold);
+    background: rgba(212, 175, 55, 0.12);
+    border-left: 3px solid var(--gold);
+    font-weight: 600;
+}
+
+main {
+    flex: 1;
+    padding: 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+main h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--gold-light) !important;
+    font-size: 1.5rem;
+}
+
+.texto-apoio p {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--gold-light) !important;
+    font-size: 0.80rem;
+}
+
+/* Animação de Entrada (Scroll Reveal) */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   RESPONSIVIDADE GLOBAL
+   ========================================= */
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    nav {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.8rem;
+        border-right: none;
+        border-bottom: 1px solid var(--border-gold);
+    }
+
+    nav a {
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+    }
+
+    nav a.active,
+    nav a[aria-current="page"] {
+        border-left: none;
+        border-bottom: 3px solid var(--gold);
+    }
+
+    main {
+        padding: 1.5rem 1rem;
+    }
+}
+/* =========================================
+   ESTILOS DA PÁGINA DE LIVROS E INSPIRAÇÕES
+   ========================================= */
+
+/* Seção de Livros */
+.secao-livros {
+    margin-bottom: 3.5rem;
+}
+
+.secao-livros h2,
+.secao-inspiracoes h2,
+.secao-\ inspiracoes h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--gold-light);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1.5px;
+}
+
+/* Grade de Livros */
+.livros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* Card Individual de Livro */
+.card-livro {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-livro:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 12px var(--gold-glow);
+}
+
+/* Espaço da Capa (Tamanho Diminuído) */
+.espaco-capa {
+    width: 350px;
+    height: 360px;
+    border-radius: 8px;
+    border: 1px dashed var(--border-gold);
+    background-color: #0b0b0d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+.espaco-capa img,
+.info-livro img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Informações do Livro */
+.info-livro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+/* Títulos dos Livros com Espaçamento Aumentado entre as Letras */
+.info-livro h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--gold-light);
+    font-size: 1.25rem;
+    letter-spacing: 2px; /* Aumenta o espaçamento entre as letras */
+    line-height: 1.4;
+}
+
+/* Preços e Detalhes */
+.info-livro strong p,
+.info-livro p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    letter-spacing: 0.8px;
+}
+
+.info-livro strong {
+    color: var(--gold);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* Seção de Inspirações */
+.secao-inspiracoes,
+.secao-\ inspiracoes {
+    margin-top: 3rem;
+}
+
+.subtitulo-secao {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.inspirações-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-inspiraçao {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 12px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.card-inspiraçao:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px var(--gold-glow);
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 700px) {
+    .livros-grid {
+        grid-template-columns: 1fr;
+    }
+}
